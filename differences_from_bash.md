@@ -57,7 +57,6 @@ function pswhichalt {
 
 `Select-object` is used because `Get-Command` always returns an _object_ containing the data _and_ some properties and methods associated with the data.
 `Select-Object` has an alias for it which is just the word `select`.  Also, alias for `Get-Command` is `gcm`.
-
 The `foreach` in the second function acts like a shorter `Select-object -expandproperty`.
 You can also get the "$PATH" variable by typing in `$env:PATH`.  The `$env:` prefix just means that it is an environment variable and not a _Powershell_ variable.
 Environment variables are available to all running processes in the system, while regular `$variables` are only available to the current powershell session.
@@ -80,3 +79,12 @@ In `sed` that same command would be this:
 `echo "This is a test.  Hello" | sed 's/Hello/Hi/'`
 
 ## Variables in Powershell
+
+TODO:  I will continue from here.
+
+## Handling errors
+
+I wrote up a little something at this location [here](./Just_Found_Out.md) about handling errors in Powershell.
+Usually, in a Unix-like shell, you can pipe output to /dev/null so that it essentially hides the error message so that you can handle the error yourself with your conditional expression.
+In Powershell there is a _common-parameter_ called `-ErrorAction` which does essentially the same thing.
+Also check out `Get-Help about_commonparameters` for more info.
