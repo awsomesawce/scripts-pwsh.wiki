@@ -16,3 +16,16 @@ Without that option, if Get-Command comes up with no matches it will produce an 
 ## ErrorAction variable
 
 There is also a way to set the ErrorAction variable so that you can have errors handled the same way throughout the whole script.
+
+## the $null variable
+
+So I was playing around with this concept of negating stdout messages, and I remember that I saw that there is an
+_automatic variable_ called `$null` in Powershell that kind of acts like Unix's `/dev/null`.
+Sadly, Powershell cmdlets do not work with this concept, but other console commands do (like curl).
+
+You can test this out by typing `curl --version > $null` into the console.
+You get no output, period.
+
+I will come back once i write a script that tests if a specific version of `curl` is installed.  But
+I just thought that was pretty neat.  Obviously it doesnt necessarily work like the Unix `> /dev/null` does, but
+at least they have something.
