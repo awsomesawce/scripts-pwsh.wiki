@@ -14,3 +14,9 @@ This means it will only detect the name of the application directory.
 ## TODO
 
 I will write another function that detects whether the command is in the `~/scoop/shims/*` directory.
+
+05/03/2021 20:46:55
+Added function that lists all my current document directories to keep track of what I am working on.
+Check out latest commit.
+It demonstrates the use of _hash-tables_ to associate the values with a key.
+You can even create your own custom objects that resemble hashtables but are immutable.

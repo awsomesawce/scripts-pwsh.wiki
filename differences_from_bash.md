@@ -80,7 +80,39 @@ In `sed` that same command would be this:
 
 ## Variables in Powershell
 
-TODO:  I will continue from here.
+Variables work a little differently in Powershell.
+
+The first difference you will notice is that Powershell variables are based on _scope_, meaning you can define where the variables will be accessible from.
+Creating a variable in Powershell is a lot like in `bash`, but there are a few differences.
+In **Bash**, whitespace matters, meaning you cannot have a space in between the `=` equals sign and the value.\
+In Powershell, you can.
+
+```bash
+# Bash create variable
+BASHVAR="This is a bash variable"
+```
+
+```powershell
+# Powershell create variable
+$PwshVar = "This is a powershell variable"
+```
+
+### Interacting with Variables
+
+Since everything in `pwsh` is an object, they all have methods as well.
+You can try this in your console:
+
+```powershell
+# Type this in your console and press Ctrl-Space or Tab
+$PwshVar. # Ctrl-Space will show you all available completions, and Tab will cycle thru them.
+# A menu pops up showing you all the methods pertaining to the object inside your variable.
+# The proper syntax is this though:
+($PwshVar). # With the parentheses, you can do the same thing but with cmdlets as well.
+(Get-Command notepad).Source # This will output a string containing the location of the notepad.exe executable.
+```
+
+I could go into much more detail but it would take a long time to list all the functionality.
+Maybe I'll continue in a future wiki entry.
 
 ## Handling errors
 
