@@ -23,7 +23,7 @@ If you don't have `less`, you can either install it from it's [official git repo
 
 - [Powershell Online Docs](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/get-help?view=powershell-7.1&WT.mc_id=ps-gethelp)
 - The `get-help` command in **Powershell**
-- The [Get-ChildItemColor]() **Powershell** module!  Check it out!  It provides a colored `Get-ChildItem` command that is similar to Unix's `ls --color=auto` command.
+- The [Get-ChildItemColor](https://github.com/joonro/Get-ChildItemColor) **Powershell** module!  Check it out!  It provides a colored `Get-ChildItem` command that is similar to Unix's `ls --color=auto` command.
     **Get-ChildItemColor** also comes with a `Get-ChildItemColorFormatWide` command.  I aliased it to `lsc`.
 
 ## Modules and Frameworks
