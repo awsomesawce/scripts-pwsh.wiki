@@ -13,6 +13,8 @@ The `MORE` command is only able to page _down_, but `less` can page up or down a
 
 ```powershell
 $env:PAGER = "less"
+# Can also use Set-Item or New-Item:
+New-Item Env:\PAGER -Value "less"
 ```
 
 If you don't have `less`, you can either install it from it's [official git repo](https://github.com/gwsw/less) or from cli package managers like [scoop](https://scoop.sh/) or [choco](https://chocolatey.org/) or possibly Microsoft's own Windows Package Manager Cli [winget](https://docs.microsoft.com/en-us/windows/package-manager/winget/).
