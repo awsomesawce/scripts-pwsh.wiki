@@ -16,4 +16,6 @@ Just type:
 
 ```powershell
 $env:PAGER = 'less'
+# Can also use New-Item or Set-Item
+Set-Item Env:\PAGER -Value "less"
 ```
