@@ -120,3 +120,68 @@ I wrote up a little something at this location [here](./Just_Found_Out.md) about
 Usually, in a Unix-like shell, you can pipe output to /dev/null so that it essentially hides the error message so that you can handle the error yourself with your conditional expression.
 In Powershell there is a _common-parameter_ called `-ErrorAction` which does essentially the same thing.
 Also check out `Get-Help about_commonparameters` for more info.
+
+## Control Operators
+
+Control Operators like `&&` work a bit differently in **Powershell** in comparison to how **Bash** operates.
+In fact, the `||` (aka OR) operator currently does not work in `pwsh` as of this writing.  When trying to use it in a statement, everything after the
+`||` token will be ignored as far as I know.
+
+Also, certain True/False operations will print "True" or "False" to stdout in places where you wouldn't expect.
+
+Take this line for example:
+
+```
+Test-Path nothingnot && write-output "It exists" || Write-Output "It does not exist"
+```
+
+`Test-Path nothingnot` is like the unix `test` command but only works with file system paths.  It is the equivalent to `[ -f ./nothingnot ]`.
+
+### Teriary Operations in Powershell
+
+Take this snippet for example:
+
+```powershell
+($codepage.EndsWith("65001")) ? (Write-Output "codepage is correctly set") : $(
+Write-Output "Setting codepage"
+chcp 65001 | Out-Null
+$codepage = $(chcp)
+Write-Output "Codepage is now set to 65001"
+)
+```
+
+This is what has to be done instead of using the traditional **Bash** `&&` and `||` operators for test operations.
+Unlike bourne-shells, you have access to the `statement ? true statement : false statement` teriary operations.  This should
+be familiar for people familiar with `C` or `C++`.
+
+These two snippets are equivalent:
+
+```bash
+[[ -f ./file.txt ]] && {
+echo "file.txt exists"
+} || {
+echo "file.txt does not exist"
+}
+```
+
+```powershell
+# The test statement must be within parenthesis in order to keep separate.
+# The dollar-signs are optional in this case.
+(test-path ./file.txt) ? $(
+Write-Output "./file.txt exists"
+) : $(
+Write-Output "./file.txt does not exist"
+)
+=> ./file.txt does not exist
+```
+
+If you were to replace the parentheses with curly-braces, you will output not only the string arg to Write-Output, but the `Write-Output` text as well.
+
+```powershell
+(test-path ./file.txt) ? {
+Write-Output "./file.txt exists"
+} : {
+Write-Output "./file.txt does not exist"
+}
+=> Write-Output "./file.txt does not exist"
+```
